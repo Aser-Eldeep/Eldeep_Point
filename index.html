@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="heritage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151d">
+  <meta name="description" content="Eldeep Point — an Egyptian-made memory adventure, in English and Arabic.">
+  <title>Eldeep Point</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="brand-home" type="button" aria-label="Eldeep Point">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">Eldeep <b>Point</b></span>
+      </button>
+      <div class="topbar-actions">
+        <div class="music-control">
+          <button class="utility-button music-toggle" id="music-toggle" type="button" aria-pressed="true" aria-label="Mute background music">
+            <span class="utility-icon" aria-hidden="true">♬</span><span class="utility-label" id="music-label">Music on</span>
+          </button>
+          <div class="music-volume-control">
+            <label class="music-volume-label" for="music-volume" data-i18n="musicVolume">Volume</label>
+            <input id="music-volume" class="music-volume-range" type="range" min="0" max="1" step="0.01" value="0.78" aria-label="Music volume" aria-valuetext="78%">
+            <output class="music-volume-value" id="music-volume-value" for="music-volume" aria-hidden="true">78%</output>
+          </div>
+        </div>
+        <button class="utility-button effects-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle sound effects">
+          <span class="utility-icon" aria-hidden="true">♪</span><span class="utility-label" id="sound-label">Effects on</span>
+        </button>
+        <button class="utility-button guide-topbar-button" id="open-how-to-play" type="button" aria-haspopup="dialog">
+          <span class="utility-icon" aria-hidden="true">ⓘ</span><span class="utility-label" data-i18n="howToPlay">How to Play</span>
+        </button>
+        <button class="utility-button language-toggle" id="language-toggle" type="button">العربية</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen menu-screen" id="menu-screen" aria-labelledby="menu-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="menuEyebrow">A DEEPER KIND OF PLAY</span></p>
+          <h1 id="menu-title">Eldeep<br><span>Point</span></h1>
+          <p class="signature" data-i18n="signature">Egyptian Made</p>
+          <p class="hero-description" data-i18n="menuDescription">Dive into a calmer kind of challenge. Find the pairs, follow the current, and see how far your memory takes you.</p>
+        </div>
+        <div class="mode-grid" id="mode-grid" aria-label="Game modes">
+          <button class="mode-card chill-card" id="open-chill" type="button">
+            <span class="mode-icon" aria-hidden="true">≈</span>
+            <span class="mode-title" data-i18n="chillMode">Chill Mode</span>
+            <span class="mode-copy" data-i18n="chillDescription">Play at your own pace. No countdown, no pressure.</span>
+            <span class="mode-cta"><span data-i18n="chooseDifficulty">Choose difficulty</span><span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="mode-card campaign-card" id="open-campaign" type="button">
+            <span class="mode-icon" aria-hidden="true">◈</span>
+            <span class="mode-title" data-i18n="campaignMode">200 Levels Challenge</span>
+            <span class="mode-copy" data-i18n="campaignDescription">A deep-sea journey with 200 stages that test your focus.</span>
+            <span class="mode-progress" id="menu-progress">LEVEL 1 / 200</span>
+            <span class="mode-cta"><span data-i18n="viewCampaign">View campaign</span><span aria-hidden="true">↗</span></span>
+          </button>
+          <button class="mode-card online-card" id="open-online" type="button" aria-haspopup="dialog">
+            <span class="mode-icon" aria-hidden="true">⇄</span>
+            <span class="coming-soon" data-i18n="comingSoon">COMING SOON</span>
+            <span class="mode-title" data-i18n="onlineMode">Online Mode (1v1)</span>
+            <span class="mode-copy" data-i18n="onlineDescription">Challenge a friend in a live memory battle.</span>
+            <span class="mode-cta"><span data-i18n="onlinePreview">Preview mode</span><span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+        <button class="menu-guide-button" id="menu-how-to-play" type="button" aria-haspopup="dialog">
+          <span class="guide-button-icon" aria-hidden="true">ⓘ</span>
+          <span data-i18n="howToPlay">How to Play</span>
+          <span class="guide-button-cue" aria-hidden="true">↗</span>
+        </button>
+        <button class="daily-challenge" id="daily-button" type="button">
+          <span class="daily-icon" aria-hidden="true">☼</span>
+          <span class="daily-copy">
+            <strong data-i18n="dailyTitle">Daily Brain Challenge</strong>
+            <span data-i18n="dailyDescription">A new seeded memory puzzle every day.</span>
+          </span>
+          <span class="daily-streak">
+            <strong id="daily-streak">0</strong>
+            <span data-i18n="dailyStreak">DAY STREAK</span>
+          </span>
+          <span class="daily-status" id="daily-status" role="status" aria-live="polite"></span>
+        </button>
+        <p class="brain-tagline" data-i18n="brainTagline">Cure Brain Rot</p>
+        <p class="menu-footnote"><span aria-hidden="true">✦</span> <span data-i18n="menuFootnote">Take a breath. Trust your memory.</span></p>
+        <div class="menu-extras">
+          <div class="theme-picker">
+            <label for="theme-select" data-i18n="cardTheme">Card theme</label>
+            <select id="theme-select" aria-label="Choose a card theme">
+              <option value="heritage" data-i18n="themeHeritage">Egyptian Heritage 🏺🐪🧿</option>
+              <option value="space" data-i18n="themeSpace">Space &amp; Tech 🚀💎</option>
+              <option value="classic" data-i18n="themeClassic">Classic Icons 🎮⚡</option>
+            </select>
+          </div>
+          <div class="menu-records" id="menu-records" aria-label="Player records">
+            <div class="menu-record">
+              <span class="menu-record-label" data-i18n="bestStreak">BEST STREAK</span>
+              <strong class="menu-record-value" id="best-streak">0</strong>
+            </div>
+            <div class="menu-record">
+              <span class="menu-record-label" data-i18n="totalWins">TOTAL WINS</span>
+              <strong class="menu-record-value" id="total-wins">0</strong>
+            </div>
+            <div class="menu-record">
+              <span class="menu-record-label" data-i18n="dailyStreak">DAILY STREAK</span>
+              <strong class="menu-record-value" id="daily-streak-record">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen setup-screen" id="chill-screen" aria-labelledby="chill-title" hidden>
+        <button class="back-button" type="button" data-action="menu"><span aria-hidden="true">←</span><span data-i18n="backToMenu">Main menu</span></button>
+        <div class="setup-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="chillMode">Chill Mode</span></p>
+          <h2 id="chill-title" data-i18n="chooseDifficulty">Choose your depth</h2>
+          <p data-i18n="chillSetupCopy">No clock. No pressure. Just you and the cards.</p>
+        </div>
+        <div class="difficulty-grid">
+          <button class="difficulty-card" type="button" data-chill-level="easy">
+            <span class="difficulty-number">01</span><span class="difficulty-title" data-i18n="easy">Easy</span>
+            <span class="difficulty-detail">4 × 3</span><span class="difficulty-subtitle" data-i18n="easyHint">A gentle warm-up</span>
+          </button>
+          <button class="difficulty-card" type="button" data-chill-level="medium">
+            <span class="difficulty-number">02</span><span class="difficulty-title" data-i18n="medium">Medium</span>
+            <span class="difficulty-detail">4 × 4</span><span class="difficulty-subtitle" data-i18n="mediumHint">Find your rhythm</span>
+          </button>
+          <button class="difficulty-card" type="button" data-chill-level="hard">
+            <span class="difficulty-number">03</span><span class="difficulty-title" data-i18n="hard">Hard</span>
+            <span class="difficulty-detail">6 × 4</span><span class="difficulty-subtitle" data-i18n="hardHint">For sharp minds</span>
+          </button>
+          <button class="difficulty-card impossible-card" type="button" data-chill-level="impossible">
+            <span class="difficulty-number">04</span><span class="difficulty-title" data-i18n="impossible">Impossible</span>
+            <span class="difficulty-detail">6 × 6</span><span class="difficulty-subtitle" data-i18n="impossibleHint">One-second peek · strict move limit</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen setup-screen campaign-setup" id="campaign-screen" aria-labelledby="campaign-title" hidden>
+        <button class="back-button" type="button" data-action="menu"><span aria-hidden="true">←</span><span data-i18n="backToMenu">Main menu</span></button>
+        <div class="setup-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="campaignMode">200 Levels Challenge</span></p>
+          <h2 id="campaign-title" data-i18n="yourJourney">Your journey awaits.</h2>
+          <p data-i18n="campaignSetupCopy">Clear a level to unlock the next. Your progress is saved on this device.</p>
+        </div>
+        <div class="campaign-panel">
+          <div class="campaign-progress-heading">
+            <span data-i18n="selectLevel">SELECT A LEVEL</span>
+            <span id="unlocked-label">1 / 200 UNLOCKED</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="campaign-progress" aria-label="Campaign progress" aria-valuemin="1" aria-valuemax="200" aria-valuenow="1">
+            <span id="campaign-progress-fill"></span>
+          </div>
+          <div class="level-grid" id="level-grid" role="group" aria-label="Campaign levels"></div>
+          <p class="level-summary" id="level-summary"></p>
+          <p class="campaign-inventory" id="campaign-inventory"></p>
+          <button class="primary-button" id="start-campaign" type="button">
+            <span data-i18n="startLevel">Start level</span><span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" aria-labelledby="game-heading" hidden>
+        <div class="game-heading-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="nowPlaying">NOW PLAYING</span></p>
+            <h2 id="game-heading" data-i18n="findPairs">Find the pairs</h2>
+          </div>
+          <button class="back-button game-menu-button" id="game-menu" type="button"><span aria-hidden="true">←</span><span data-i18n="mainMenu">Main menu</span></button>
+        </div>
+
+        <div class="stats-bar" id="stats-bar" aria-label="Game statistics">
+          <div class="stat-item">
+            <span class="stat-label" data-i18n="modeLabel">MODE</span>
+            <strong class="stat-value" id="stat-mode">Chill</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label" id="timer-label">TIME</span>
+            <strong class="stat-value" id="timer-value">00:00</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label" id="moves-label">MOVES</span>
+            <strong class="stat-value" id="moves-value">0</strong>
+          </div>
+        </div>
+
+        <div class="game-message" id="game-message" role="status" aria-live="polite">Find the matching pairs.</div>
+        <div class="combo-badge" id="combo-badge" role="status" aria-live="polite" hidden>
+          <span class="combo-spark" aria-hidden="true">✦</span>
+          <span id="combo-message"></span>
+        </div>
+        <div class="board" id="board" role="group" aria-label="Memory card board"></div>
+
+        <div class="helper-tools">
+          <p class="helper-heading"><span data-i18n="helperTools">HELPER TOOLS</span></p>
+          <div class="helper-actions">
+            <button class="helper-button" id="radar-button" type="button">
+              <span class="helper-symbol" aria-hidden="true">⌁</span>
+              <span data-i18n="radar">Radar reveal</span><span class="helper-count" id="radar-count">2</span>
+            </button>
+            <button class="helper-button" id="auto-button" type="button">
+              <span class="helper-symbol" aria-hidden="true">✧</span>
+              <span data-i18n="autoMatch">Auto-match</span><span class="helper-count" id="auto-count">2</span>
+            </button>
+          </div>
+        </div>
+        <p class="game-footer"><span aria-hidden="true">✦</span> <span data-i18n="gameFooter">Every pair brings you closer to the surface.</span></p>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>ELDEEP POINT</span><span data-i18n="footerNote">MADE FOR CURIOUS MINDS</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="result-modal" hidden>
+    <section class="result-dialog" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-copy">
+      <div class="result-orb" aria-hidden="true"><span>✦</span></div>
+      <p class="eyebrow" id="result-eyebrow">LEVEL COMPLETE</p>
+      <h2 id="result-title">Well played.</h2>
+      <p id="result-copy" class="result-copy"></p>
+      <div class="result-rating" id="result-rating" aria-label="Three stars">
+        <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span>
+      </div>
+      <p class="rating-caption" id="rating-caption"></p>
+      <div class="milestone-banner" id="milestone-banner" role="status" aria-live="polite" hidden>
+        <span class="milestone-icon" aria-hidden="true">✦</span>
+        <span class="milestone-copy">
+          <strong id="milestone-title"></strong>
+          <span id="milestone-message"></span>
+        </span>
+      </div>
+      <div class="result-stats">
+        <div><span data-i18n="timeLabel">TIME</span><strong id="result-time">00:00</strong></div>
+        <div><span data-i18n="movesLabel">MOVES</span><strong id="result-moves">0</strong></div>
+      </div>
+      <div class="brain-focus-result" id="brain-focus-result" hidden>
+        <span class="brain-focus-label" id="brain-focus-label"></span>
+        <strong class="brain-focus-rank" id="brain-focus-rank"></strong>
+        <span class="brain-focus-score" id="brain-focus-score"></span>
+      </div>
+      <div class="result-actions">
+        <button class="primary-button" id="next-level-button" type="button"><span data-i18n="nextLevel">Next level</span><span aria-hidden="true">→</span></button>
+        <button class="secondary-button" id="retry-button" type="button" data-i18n="retry">Retry</button>
+        <button class="text-button" id="modal-menu-button" type="button" data-i18n="mainMenu">Main menu</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop preview-backdrop" id="online-modal" hidden>
+    <section class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="online-title" aria-describedby="online-copy">
+      <div class="result-orb" aria-hidden="true"><span>⇄</span></div>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="onlineMode">Online Mode (1v1)</span></p>
+      <h2 id="online-title" data-i18n="onlinePreviewTitle">Live 1v1 battles are coming soon!</h2>
+      <p class="result-copy" id="online-copy" data-i18n="onlinePreviewCopy">Challenge friends, race to find pairs, and prove your memory in real time.</p>
+      <span class="coming-soon preview-coming-soon" data-i18n="comingSoon">COMING SOON</span>
+      <button class="primary-button" id="close-online" type="button" data-i18n="close">Close</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop guide-backdrop" id="how-to-play-modal" hidden>
+    <section class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-describedby="guide-intro">
+      <button class="guide-close" id="close-how-to-play" type="button" aria-label="Close guide">
+        <span aria-hidden="true">×</span>
+      </button>
+      <header class="guide-header">
+        <span class="guide-kicker" data-i18n="guideKicker">YOUR QUICK-DIVE GUIDE</span>
+        <h2 id="guide-title" data-i18n="howToPlay">How to Play</h2>
+        <p id="guide-intro" data-i18n="guideIntro">A quick guide to every part of your dive.</p>
+      </header>
+
+      <div class="guide-content">
+        <section class="guide-section guide-goal">
+          <h3 class="guide-section-title">
+            <span class="guide-section-icon" aria-hidden="true">🎯</span>
+            <span data-i18n="guideGoalTitle">The Goal</span>
+          </h3>
+          <p class="guide-section-copy" data-i18n="guideGoalText">Memorize card positions during the brief peek, then match identical pairs before time or moves run out.</p>
+        </section>
+
+        <section class="guide-section guide-modes">
+          <h3 class="guide-section-title">
+            <span class="guide-section-icon" aria-hidden="true">🧭</span>
+            <span data-i18n="guideModesTitle">Game Modes</span>
+          </h3>
+          <div class="guide-feature-grid guide-mode-grid">
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🫧</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideChillTitle">Chill Mode</h4>
+                <p data-i18n="guideChillText">Practice at your own pace on Easy, Medium, Hard, or Impossible.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🏆</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideCampaignTitle">200 Levels Challenge</h4>
+                <p data-i18n="guideCampaignText">Advance through 200 increasingly difficult levels. Every 5 levels, earn +1 Radar and +1 Auto-Match.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">☀</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideDailyTitle">Daily Brain Challenge</h4>
+                <p data-i18n="guideDailyText">Solve today's puzzle to keep your daily streak alive—and Cure Brain Rot.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">⚔️</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideOnlineTitle">Online Mode (1v1)</h4>
+                <p data-i18n="guideOnlineText">Live 1v1 memory battles are coming soon.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3 class="guide-section-title">
+            <span class="guide-section-icon" aria-hidden="true">✨</span>
+            <span data-i18n="guidePowerTitle">Power-Ups &amp; Combos</span>
+          </h3>
+          <div class="guide-feature-list">
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">📡</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideRadarTitle">Radar Hint</h4>
+                <p data-i18n="guideRadarText">Briefly reveals every unmatched card so you can study their positions.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🪄</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideAutoTitle">Auto-Match</h4>
+                <p data-i18n="guideAutoText">Finds and matches one available pair automatically.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🔥</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideComboTitle">Combo Streak</h4>
+                <p data-i18n="guideComboText">Match pairs back-to-back without a mistake to build your combo and earn +3 seconds in timed games.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3 class="guide-section-title">
+            <span class="guide-section-icon" aria-hidden="true">🎮</span>
+            <span data-i18n="guideControlsTitle">Controls</span>
+          </h3>
+          <div class="guide-feature-list">
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🌐</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideLanguageTitle">Language</h4>
+                <p data-i18n="guideLanguageText">Use the top-bar switcher to change between English and Arabic.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🎴</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideThemeTitle">Card Themes</h4>
+                <p data-i18n="guideThemeText">Choose Egyptian Heritage, Space &amp; Tech, or Classic Icons from the Main Menu.</p>
+              </div>
+            </article>
+            <article class="guide-feature">
+              <span class="guide-feature-icon" aria-hidden="true">🎵</span>
+              <div class="guide-feature-copy">
+                <h4 data-i18n="guideMusicTitle">Egyptian Background Music</h4>
+                <p data-i18n="guideMusicText">Toggle the Egyptian-inspired melody or adjust its volume with the slider beside the music button.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <footer class="guide-footer">
+        <button class="primary-button guide-dismiss" id="guide-done" type="button" data-i18n="guideDone">Got it</button>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>
